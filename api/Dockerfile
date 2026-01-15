@@ -20,10 +20,14 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
+COPY ./entrypoint.sh .
+RUN chmod +x entrypoint.sh
+
 ARG PORT_API
 ARG HOST
 ENV PORT_API=${PORT_API}
 ENV HOST=${HOST}
 EXPOSE ${PORT_API}
 
-CMD ["sh", "-c", "uvicorn app.server:app --host=${HOST} --port=${PORT_API}"]
+# CMD ["sh", "-c", "uvicorn app.server:app --host=${HOST} --port=${PORT_API}"]
+CMD ["./entrypoint.sh"]
