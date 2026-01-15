@@ -1,0 +1,93 @@
+name: media-search
+
+services:
+  msearch-app:
+    image: msearch-app # Указываем имя собранного образа
+    container_name: msearch-app
+    restart: always
+    build:
+      context: ./app
+    environment:
+      # Важно! Включает поллинг файлов, иначе Docker на Windows/Mac может не видеть изменения
+      - CHOKIDAR_USEPOLLING=true 
+      - NODE_ENV=development # Переключи в development для работы HMR
+    ports:
+      - $VUE_APP_SERVER_PORT:$VUE_APP_SERVER_PORT
+    networks:
+      - msearch-network
+    env_file:
+      - .env
+    volumes:
+       # Самое важное: мапим твой код в папку /app внутри контейнера
+       # Путь слева - путь на твоем ПК, путь справа - WORKDIR внутри Dockerfile
+      - ./app:/usr/src/app
+       # Исключаем node_modules, чтобы использовались те, что внутри контейнера
+      - /usr/src/app/node_modules
+    depends_on:
+      - msearch-api
+
+  msearch-api:
+    container_name: msearch-api
+    restart: always
+    build:
+      context: ./api
+    ports:
+      - $PORT_API:$PORT_API
+    networks:
+      - msearch-network
+    env_file:
+      - .env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./api:/app
+      # - ./docker-records:/app/records
+    expose:
+      - $PORT_API
+    depends_on:
+      msearch-db:
+        condition: service_healthy
+
+  msearch-db:
+    image: postgres:16
+    container_name: msearch-db
+    restart: always
+    volumes:
+      - msearch-db-data:/var/lib/postgresql/data/pgdata
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    env_file:
+      - .env
+    environment:
+      PGDATA: /var/lib/postgresql/data/pgdata
+      POSTGRES_PASSWORD: $POSTGRES_PASSWORD
+      POSTGRES_USER: $POSTGRES_USER
+      POSTGRES_DB: $POSTGRES_DB
+    expose:
+      - 5432
+    networks:
+      - msearch-network
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  silero-api:
+    image: silero-api
+    container_name: silero-api
+    restart: always
+    ports:
+      - "8001:8001"
+    networks:
+      - msearch-network
+    depends_on:
+      - msearch-api
+
+volumes:
+  msearch-db-data:
+    name: msearch-db-data
+
+networks:
+  msearch-network:
+    name: msearch-network
+    driver: bridge

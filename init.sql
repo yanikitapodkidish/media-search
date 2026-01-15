@@ -1,0 +1,2 @@
+CREATE ROLE msearch WITH LOGIN PASSWORD 'msearch';
+CREATE DATABASE msearch OWNER msearch;
