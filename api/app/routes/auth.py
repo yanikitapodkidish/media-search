@@ -10,7 +10,7 @@ from app.core.models import User
 from app.auth import utils as auth_utils
 import jwt
 
-http_bearer = HTTPBearer()  # Используем HTTPBearer для токенов
+http_bearer = HTTPBearer()
 
 router = APIRouter()
 
@@ -61,7 +61,6 @@ async def protected_route(
     """GET /protected - Пример защищенного эндпоинта"""
     # Получение токена из заголовка Authorization
     token = credentials.credentials
-
     # Декодирование токена и проверка валидности
     try:
         payload = auth_utils.decode_jwt(token)

@@ -2,15 +2,14 @@ name: media-search
 
 services:
   msearch-app:
-    image: msearch-app # Указываем имя собранного образа
+    image: msearch-app
     container_name: msearch-app
     restart: always
     build:
       context: ./app
     environment:
-      # Важно! Включает поллинг файлов, иначе Docker на Windows/Mac может не видеть изменения
       - CHOKIDAR_USEPOLLING=true 
-      - NODE_ENV=development # Переключи в development для работы HMR
+      - NODE_ENV=development
     ports:
       - $VUE_APP_SERVER_PORT:$VUE_APP_SERVER_PORT
     networks:
@@ -18,10 +17,7 @@ services:
     env_file:
       - .env
     volumes:
-       # Самое важное: мапим твой код в папку /app внутри контейнера
-       # Путь слева - путь на твоем ПК, путь справа - WORKDIR внутри Dockerfile
       - ./app:/usr/src/app
-       # Исключаем node_modules, чтобы использовались те, что внутри контейнера
       - /usr/src/app/node_modules
     depends_on:
       - msearch-api

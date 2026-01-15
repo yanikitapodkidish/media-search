@@ -85,13 +85,13 @@ async def upload_file_by_link(
         logging.error(f"Invalid file format: {e}")
         raise HTTPException(
             status_code=400,
-            detail=str(e)  # Используем сообщение из исключения
+            detail=str(e)
         )
     except TaskRuntimeError as e:
         logging.error(f"Error during file conversion: {e}")
         raise HTTPException(
             status_code=500,
-            detail=str(e)  # Используем сообщение из исключения
+            detail=str(e)
         )
     except Exception as e:
         logging.error(f"Error during file download or processing: {e}")
@@ -107,7 +107,7 @@ async def upload_file(
     name: Optional[str],
     description: Optional[str],
     file: UploadFile = File(...),
-    user: dict = Depends(get_current_user)  # Проверка токена
+    user: dict = Depends(get_current_user)
 ):
     logging.info(f"Received file: {file.filename}")
     logging.info(f"File content type: {file.content_type}")
