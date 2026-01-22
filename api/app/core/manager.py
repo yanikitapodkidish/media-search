@@ -60,7 +60,7 @@ class TaskManager:
         file = task_data.get("file")
         try:
             uploaded_file = await download_file(link=file_link) if file_link else await save_file(file=file)
-            file_path = Converter.convert_file(uploaded_file)
+            file_path = await asyncio.to_thread(Converter.convert_file, uploaded_file)
         except:
             logging.error(f'Error happened while saving file in manager.add_task()')
         else:

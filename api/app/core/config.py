@@ -19,10 +19,11 @@ HOST_NAME = os.environ["HOST_NAME"]  # DNS имя сервера
 PORT_WEB = os.environ["PORT_WEB"]  # Порт WEB-клиента
 PORT_API = os.environ["PORT_API"]  # Порт endpoints
 UPLOADS_DIR = os.environ["UPLOADS_DIR"]  # Папка загрузки медиафайлов
-# Папка для выгрузки протоколов
-TRANSCRIPTIONS_DIR = os.environ["TRANSCRIPTIONS_DIR"]
-EXPECTED_FORMATS = {"wav", "mp3", "mp4", "mov",
-                    "avi", "mkv", "flv", "wmv", "webm", "3gp"}
+TRANSCRIPTIONS_DIR = os.environ["TRANSCRIPTIONS_DIR"] # Папка для выгрузки протоколов
+EXPECTED_FORMATS = {
+    "mp4", "mov", "avi", "mkv", "flv", "wmv", "webm", "3gp", "mpg", "mpeg",  # Видео
+    "wav", "mp3", "ogg", "oga", "opus", "flac", "m4a", "aac", "wma", "amr",  # Аудио
+}
 
 VOSK_URL = os.environ["VOSK_URL"]  # URL Vosk модели
 
