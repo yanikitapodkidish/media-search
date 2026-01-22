@@ -3,6 +3,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
 from app.routes.tasks import router as transcribe_router
+from app.routes.search import router as search_router
 from app.routes.auth import router as auth_router
 from app.core.models import Base, db_helper, User
 from app.core.config import settings
@@ -48,6 +49,7 @@ app.add_middleware(
 )
 
 app.include_router(transcribe_router)
+app.include_router(search_router)
 app.include_router(auth_router)
 
 
