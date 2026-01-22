@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Optional, ClassVar
 from datetime import datetime
 from enum import Enum
 
@@ -26,7 +26,7 @@ class TaskStatus(str, Enum):
 
 
 class Task(Base):
-    __tablename__ = "tasks"  # type: ignore
+    __tablename__: ClassVar[str] = "tasks"
 
     # Уникальный идентификатор задачи
     task_id: Mapped[str] = mapped_column(
@@ -80,5 +80,6 @@ class Task(Base):
     updated_at: Mapped[datetime] = mapped_column(
         DateTime,
         default=now_moscow,
+        onupdate=now_moscow,
         nullable=False
     )
