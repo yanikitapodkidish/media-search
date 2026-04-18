@@ -53,15 +53,15 @@ def convert_to_wav(input_file: str, output_file: str):
     """
     command = [
         "ffmpeg",
-        "-y",                      # Перезаписать output если существует
-        "-i", input_file,          # Вход
-        "-vn",                     # Без видео
-        "-acodec", "pcm_s16le",    # Кодек WAV
-        "-ar", "16000",        # Частота
-        "-ac", "1",                # Моно
-        "-f", "wav",               # Формат контейнера
-        "-threads", "1",           # Ограничиваем потоки ffmpeg, чтобы не забить CPU (опционально)
-        "-loglevel", "error",      # Меньше мусора в логах
+        "-y",                    # Перезаписать output если существует
+        "-i", input_file,        # Вход
+        "-vn",                   # Без видео
+        "-acodec", "pcm_s16le",  # Кодек WAV
+        "-ar", "16000",          # Частота
+        "-ac", "1",              # Моно
+        "-f", "wav",             # Формат контейнера
+        "-threads", "1",         # Ограничиваем потоки ffmpeg, чтобы не забить CPU (опционально)
+        "-loglevel", "error",    # Меньше мусора в логах
         output_file
     ]
     result = subprocess.run(command, capture_output=True, text=True)    
